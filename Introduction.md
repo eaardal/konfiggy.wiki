@@ -10,6 +10,6 @@ Ever dealt with this in your app.config:
 ```
 And then based on the environment you're deploying to you have to manually go into the .config file and uncomment the correct setting and comment out the others?
 
-Well I have, unfortunately.
+What about swapping out database connection strings manually based on where you're deploying?
 
-Hopefully, Konfiggy will make life easier. Please continue on to "Introducing the Environment Tag" to see the various ways Konfiggy can help you get around this.
+Hopefully, Konfiggy will make life easier. Please continue on to "Getting started" to see how Konfiggy can help.
