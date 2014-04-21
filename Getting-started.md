@@ -29,3 +29,5 @@ Using Konfiggy looks like this:
 string value = Konfiggy.GetAppSetting("MySetting");
 ```
 This would then first resolve the current environment tag (such as "dev", "qa" or "prod") and then look for an app setting entry in the config file named <environment tag>.MySetting (such as "QA.MySetting").
+
+For all ways of resolving the environment tag, look at the various "Getting the environment tag using X" pages in this wiki.
