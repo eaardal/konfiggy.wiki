@@ -16,4 +16,4 @@ Konfiggy.EnvironmentTagStrategy = new MachineNameTagStrategy { MachineNamesMap =
 ```
 The machine names is not case sensitive.
 
-Konfiggy will look at the System.Environment.MachineName to find the current machine it's running on and resolve the environment tag from there.
+Konfiggy will look at the System.Environment.MachineName to find the current machine it's running on and resolve the environment tag by matching that name to the first key it finds in the dictionary.
