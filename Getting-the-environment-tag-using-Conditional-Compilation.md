@@ -1,0 +1,1 @@
+Please see the section on this in this wiki page: https://github.com/eaardal/Konfiggy/wiki/Getting-the-environment-tag-using-Code
