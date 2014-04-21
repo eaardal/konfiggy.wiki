@@ -1,4 +1,4 @@
-The key component to Konfiggy is the environment tag, a simple string that can be found/resolved/retrieved in various ways. It's a simple identifier of the current environment the application is running in (such as "dev", "test", "production"). The value of the string can be whatever you choose, as long as it matches the prefixes in your app/web.config. What prefixes do you ask?
+The key component to Konfiggy is the environment tag, a simple string that can be found/resolved/retrieved in various ways. It's a simple identifier of the current environment the application is running in (such as "dev", "test", "production"). For each of the different machines your server is running on, the environment tag would hold a different value. On your QA server its value could be "QA", on your production server its value could be "prod". The value of the string can be whatever you choose, as long as it matches the prefixes in your app/web.config. What prefixes do you ask?
 
 Replaying the example from the introduction, let's use this imaginary app settings section:
 ```
@@ -22,9 +22,10 @@ The environment tag then is a string matching a prefix above (Dev, QA or Prod) w
 
 Using Konfiggy looks like this:
 
-1. In your start-up/initialization/bootstrapper logic, set up Konfiggy with how to retrieve the environment tag. (See the "Setting up Konfiggy" page for specifics).
+1. In your start-up/initialization/bootstrapper logic, set up Konfiggy with how to retrieve the environment tag. (See the "Setting up Konfiggy" page for specifics). The default method is using the app/web.config.
 
 2. Use Konfiggy:
 ```
 string value = Konfiggy.GetAppSetting("MySetting");
 ```
+This would then first resolve the current environment tag (such as "dev", "qa" or "prod") and then look for an app setting entry in the config file named <environment tag>.MySetting (such as "QA.MySetting").
