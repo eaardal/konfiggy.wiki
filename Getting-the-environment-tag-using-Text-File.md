@@ -12,6 +12,6 @@ Konfiggy.EnvironmentTagStrategy = new TextFileTagStrategy();
 ```
 
 By default the file is stored in:
-C:\Users\<User>\AppData\Roaming\Konfiggy\<Executing-Assembly-Name_Version-Number>\Konfiggy.txt
+C:\Users\[User]\AppData\Roaming\Konfiggy\[Executing-Assembly-Name_Version-Number]\Konfiggy.txt
 
 You can change this by giving your own implementation of IFileSettings to the TextFileTagStrategy class constructor or FileSettings property.
