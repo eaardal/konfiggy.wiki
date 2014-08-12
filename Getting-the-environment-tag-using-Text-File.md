@@ -3,12 +3,13 @@ This method resolves the environment tag by storing it in a text file on disk.
 In your start-up logic, set Konfiggy's EnvironmentTagStrategy property to the **TextFileTagStrategy** implementation.
 
 Even though Konfiggy will create the file and directories it needs, you **must** manually go to each file and enter its environment tag value, otherwise it'll be empty and Konfiggy will throw an exception.
-(Note: working on solution for not having to manually edit each file, will update here when progress is made on that.)
+(Note: a possible fix on this in the future)
 
 **Note:** the contents of the text file should only be the environment tag, nothing else. Konfiggy will take all text in the file and treat it as the environment tag.
 
 ```
-Konfiggy.EnvironmentTagStrategy = new TextFileTagStrategy();
+IKonfiggy konfiggy = new Konfiggy();
+konfiggy.EnvironmentTagStrategy = new TextFileTagStrategy();
 ```
 
 By default the file is stored in:
