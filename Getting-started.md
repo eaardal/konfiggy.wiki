@@ -23,10 +23,21 @@ The environment tag then is a string matching a prefix above (Dev, QA or Prod) w
 Using Konfiggy looks like this:
 
 1. In your start-up/initialization/bootstrapper logic, set up Konfiggy with how to retrieve the environment tag. (See the "Setting up Konfiggy" page for specifics). The default method is using the app/web.config.
+```
+IKonfiggy konfiggy = new Konfiggy();
+// Alternatively set up other methods of resolving the environment tag:
+// konfiggy.EnvironmentTagStrategy = new ConfigFileTagStrategy(); <- This is the default
+// konfiggy.EnvironmentTagStrategy = new CodeTagStrategy();
+// konfiggy.EnvironmentTagStrategy = new EnvironmentVariableTagStrategy();
+// konfiggy.EnvironmentTagStrategy = new MachineNameTagStrategy();
+// konfiggy.EnvironmentTagStrategy = new TextFileTagStrategy();
+// Register with IoC...
+```
+All tag strategies are explained elsewhere on this wiki.
 
 2. Use Konfiggy:
 ```
-IKonfiggy konfiggy = new Konfiggy();
+IKonfiggy konfiggy = new Konfiggy(); // Or resolve from IoC...
 string value = konfiggy.GetAppSetting("MySetting");
 ```
 This would then first resolve the current environment tag (such as "dev", "qa" or "prod") and then look for an app setting entry in the config file named <environment tag>.MySetting (such as "QA.MySetting").
