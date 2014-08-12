@@ -16,7 +16,7 @@ Let's add those prefixes to each key:
     <add key="Prod.MySetting" value="Prod-server-path" />
 </appSettings>
 ```
-The prefixes can be whatever you'd like, the above are just the ones I'm most familiar with at my company.
+The prefixes can be whatever you'd like, the above are just the ones I'm most familiar with at my company. However, the separator between the prefix and the key name must be a dot (" **.** ")!
 
 The environment tag then is a string matching a prefix above (Dev, QA or Prod) which Konfiggy will use to get the correct version of MySetting depending on the environment it's running in.
 
@@ -26,7 +26,8 @@ Using Konfiggy looks like this:
 
 2. Use Konfiggy:
 ```
-string value = Konfiggy.GetAppSetting("MySetting");
+IKonfiggy konfiggy = new Konfiggy();
+string value = konfiggy.GetAppSetting("MySetting");
 ```
 This would then first resolve the current environment tag (such as "dev", "qa" or "prod") and then look for an app setting entry in the config file named <environment tag>.MySetting (such as "QA.MySetting").
 
