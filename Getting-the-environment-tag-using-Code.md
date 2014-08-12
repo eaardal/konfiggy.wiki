@@ -8,12 +8,11 @@ Konfiggy.EnvironmentTagStrategy = new CodeTagStrategy { EnvironmentTag = "Dev" }
 
 Use Konfiggy (will in this case look for an entry in app settings named "Dev.MySetting")
 ```
-string value = Konfiggy.GetAppSetting("MySetting");
+IKonfiggy konfiggy = new Konfiggy(); // or get IKonfiggy instance via DI
+string value = konfiggy.GetAppSetting("MySetting");
 ```
 
 ##Conditional compilation
-
-Originally I was hoping it was possible to do conditional compilation on Konfiggy's side and not have the client apps worry about this, but sadly it's not possible it seems.
 
 If you'd like to swap environment tag based on your current build configuration in visual studio, your best bet is to set this up with the CodeTagStrategy in your start-up logic, such as this:
 ```
@@ -27,7 +26,7 @@ var tagStrategy = new CodeTagStrategy();
 #if Release
     tagStrategy.EnvironmentTag = "Release";
 #endif
-Konfiggy.EnvironmentTagStrategy = tagStrategy;
+konfiggy.EnvironmentTagStrategy = tagStrategy;
 ```
 
 Also consider this syntax (does the same thing)
