@@ -26,7 +26,7 @@ Using Konfiggy looks like this:
 ```
 IKonfiggy konfiggy = new Konfiggy();
 // Alternatively set up other methods of resolving the environment tag:
-// konfiggy.EnvironmentTagStrategy = new ConfigFileTagStrategy(); <- This is the default
+// konfiggy.EnvironmentTagStrategy = new ConfigFileTagStrategy(); (default)
 // konfiggy.EnvironmentTagStrategy = new CodeTagStrategy();
 // konfiggy.EnvironmentTagStrategy = new EnvironmentVariableTagStrategy();
 // konfiggy.EnvironmentTagStrategy = new MachineNameTagStrategy();
