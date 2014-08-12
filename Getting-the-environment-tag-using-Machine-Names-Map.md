@@ -12,7 +12,8 @@ var machineNamesMap = new Dictionary<string, string>
                 {"company-server-2", "qa"},
                 {"company-server-3", "prod"},
             };
-Konfiggy.EnvironmentTagStrategy = new MachineNameTagStrategy { MachineNamesMap = machineNamesMap };
+IKonfiggy konfiggy = new Konfiggy();
+konfiggy.EnvironmentTagStrategy = new MachineNameTagStrategy(machineNamesMap);
 ```
 The machine names is not case sensitive.
 
