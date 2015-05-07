@@ -4,7 +4,7 @@ In your start-up logic, set Konfiggy's EnvironmentTagStrategy property to the **
 
 You **must** supply a dictionary containing the names of all the machines/servers the app will be running in as the keys and the environment tag for each given server as the value.
 
-```
+```csharp
 var machineNamesMap = new Dictionary<string, string>
             {
                 {"my-dev-computer", "local"},
