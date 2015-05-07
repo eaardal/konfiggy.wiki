@@ -5,7 +5,7 @@ You must set the EnvironmentTag property of the CodeTagStrategy!
 Usage:
 ```csharp
 IKonfiggy konfiggy = new Konfiggy();
-Konfiggy.EnvironmentTagStrategy = new CodeTagStrategy { EnvironmentTag = "Dev" };
+konfiggy.EnvironmentTagStrategy = new CodeTagStrategy { EnvironmentTag = "Dev" };
 string value = konfiggy.GetAppSetting("MySetting");
 ```
 Konfiggy will in this case look for an entry in app settings named "Dev.MySetting"
