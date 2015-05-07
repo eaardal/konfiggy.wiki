@@ -9,7 +9,7 @@ Let's use this imaginary app settings section:
 </appSettings>
 ```
 Let's add those **prefixes** to each key:
-```
+```csharp
 <appSettings>
     <add key="Dev.MySetting" value="Dev-server-path" />
     <add key="QA.MySetting" value="QA-server-path" />
