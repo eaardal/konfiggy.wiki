@@ -15,8 +15,8 @@ You need to create a Konfiggy section in your app/web.config file.
 ```
 
 Use Konfiggy (will in this case look for an entry in app settings named "Dev.MySetting")
-```
-IKonfiggy konfiggy = new Konfiggy(); // or get IKonfiggy instance via DI
+```csharp
+IKonfiggy konfiggy = new Konfiggy();
 string value = konfiggy.GetAppSetting("MySetting");
 ```
 
