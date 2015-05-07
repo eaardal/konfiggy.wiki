@@ -1,13 +1,13 @@
-In your start-up logic, set Konfiggy's EnvironmentTagStrategy property to the **ConfigFileTagStrategy** implementation.
+In your start-up logic, set Konfiggy's **EnvironmentTagStrategy** property to the **ConfigFileTagStrategy** implementation.
 
-```
+```csharp
 Konfiggy.EnvironmentTagStrategy = new ConfigFileTagStrategy();
 ```
 
-You **must** create a Konfiggy section in your app/web.config file.
-```
+You need to create a Konfiggy section in your app/web.config file.
+```csharp
 <configSections>
-    <section name ="konfiggy" type="Konfiggy.ConfigSection, Konfiggy"/>
+    <section name ="konfiggy" type="Konfiggy.Core.Config.ConfigSection, Konfiggy"/>
 </configSections>
 <konfiggy>
     <environmentTag value="Dev" />
