@@ -22,15 +22,16 @@ The **Environment Tag** then is a string matching a prefix above (Dev, QA or Pro
 
 Using Konfiggy looks like this:
 
-1. In your start-up logic, set up Konfiggy with how to retrieve the environment tag. (See the "Setting up Konfiggy" page for specifics). The default method is using the app/web.config.
+1. In your start-up logic, set up Konfiggy with how to retrieve the environment tag. (See the "Setting up Konfiggy" page for specifics). The default method is using no environment tag (`NoEnvironmentTagStrategy`)
 ```csharp
 IKonfiggy konfiggy = new Konfiggy();
 // Alternatively set up other methods of resolving the environment tag:
-// konfiggy.EnvironmentTagStrategy = new ConfigFileTagStrategy(); (default)
+// konfiggy.EnvironmentTagStrategy = new ConfigFileTagStrategy();
 // konfiggy.EnvironmentTagStrategy = new CodeTagStrategy();
 // konfiggy.EnvironmentTagStrategy = new EnvironmentVariableTagStrategy();
 // konfiggy.EnvironmentTagStrategy = new MachineNameTagStrategy();
 // konfiggy.EnvironmentTagStrategy = new TextFileTagStrategy();
+// konfiggy.EnvironmentTagStrategy = new NoEnvironmentTagStrategy();
 // Register with IoC...
 ```
 All tag strategies are explained elsewhere on this wiki.
